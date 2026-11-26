@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="th">
 <head>
   <meta charset="UTF-8">
@@ -12,24 +11,28 @@
     body { background-color: #f4f6f9; margin: 0; padding: 10px; }
     .container { max-width: 480px; margin: 0 auto; background: white; border-radius: 12px; padding: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
 
-/* จัดระเบียบแท็บเมนู 4 แท็บให้พอดีหน้าจอมือถือ ไม่ตกขอบ */
-.tabs-nav { display: flex; border-bottom: 2px solid #eee; margin-bottom: 15px; }
-.tab-btn { flex: 1; padding: 10px 2px; text-align: center; border: none; background: none; font-weight: bold; font-size: 12px; color: #888; cursor: pointer; white-space: nowrap; }
-.tab-btn.active { color: #06C755; border-bottom: 3px solid #06C755; }
+    /* จัดระเบียบแท็บเมนู 4 แท็บให้พอดีหน้าจอมือถือ ไม่ตกขอบ */
+    .tabs-nav { display: flex; border-bottom: 2px solid #eee; margin-bottom: 15px; }
+    .tab-btn { flex: 1; padding: 10px 2px; text-align: center; border: none; background: none; font-weight: bold; font-size: 12px; color: #888; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { color: #06C755; border-bottom: 3px solid #06C755; }
 
-.tab-content { display: none; }
-.tab-content.active { display: block; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
 
-label { font-size: 13px; font-weight: bold; color: #333; display: block; margin-top: 10px; }
-input, select, textarea { width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #ddd; font-size: 15px; }
-button.btn-primary { width: 100%; padding: 12px; background-color: #06C755; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; margin-top: 15px; cursor: pointer; }
-button:disabled { background-color: #ccc; }
+    label { font-size: 13px; font-weight: bold; color: #333; display: block; margin-top: 10px; }
+    input, select, textarea { width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #ddd; font-size: 15px; background-color: #fff; }
+    button.btn-primary { width: 100%; padding: 12px; background-color: #06C755; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; margin-top: 15px; cursor: pointer; }
+    button:disabled { background-color: #ccc; }
 
-.card { background: #f8f9fa; border-left: 4px solid #06C755; padding: 10px 12px; border-radius: 6px; margin-bottom: 10px; }
-.card h4 { margin: 0 0 4px 0; color: #333; font-size: 15px; }
-.card p { margin: 2px 0; font-size: 13px; color: #666; }
-.badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: bold; color: white; background-color: #06C755; }
-.badge.pending { background-color: #ff9800; }
+    .card { background: #f8f9fa; border-left: 4px solid #06C755; padding: 10px 12px; border-radius: 6px; margin-bottom: 10px; }
+    .card h4 { margin: 0 0 4px 0; color: #333; font-size: 15px; }
+    .card p { margin: 2px 0; font-size: 13px; color: #666; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: bold; color: white; background-color: #06C755; }
+    .badge.pending { background-color: #ff9800; }
+
+    .customer-status-box { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 13px; }
+    .customer-status-box.registered { background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
+    .customer-status-box.unregistered { background: #fff3e0; border: 1px solid #ffcc80; color: #e65100; text-align: center; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -44,40 +47,129 @@ button:disabled { background-color: #ccc; }
   </div>
 
   <!-- Tab 1: ลงทะเบียน -->
-
   <div id="tab-register" class="tab-content active">
     <h3 style="margin-top:0;">ลงทะเบียนข้อมูลลูกค้า</h3>
     <form id="regForm">
       <label>ชื่อ-นามสกุล</label>
       <input type="text" id="fullName" required placeholder="นาย สมชาย ใจดี">
 
-  <label>เบอร์โทรศัพท์</label>
-  <input type="tel" id="phone" required placeholder="0812345678">
-  
-  <button type="submit" id="btnRegSubmit" class="btn-primary">บันทึกข้อมูล</button>
-</form>
+      <label>เบอร์โทรศัพท์</label>
+      <input type="tel" id="phone" required placeholder="0812345678">
+
+      <button type="submit" id="btnRegSubmit" class="btn-primary">บันทึกข้อมูล</button>
+    </form>
+
+    <!-- แสดงข้อมูลลูกค้าที่ลงทะเบียนแล้ว หรือข้อความแจ้งหากยังไม่ได้ลงทะเบียน -->
+    <div id="customerProfileBox" class="customer-status-box unregistered">กำลังตรวจสอบสถานะการลงทะเบียน...</div>
   </div>
 
   <!-- Tab 2: รถของฉัน -->
-
   <div id="tab-my-cars" class="tab-content">
     <h3 style="margin-top:0;">ข้อมูลรถยนต์ของฉัน</h3>
     <form id="carForm" style="margin-bottom: 20px; background: #fff; padding: 10px; border: 1px solid #eee; border-radius: 8px;">
       <strong style="font-size:14px;">+ เพิ่มข้อมูลรถใหม่</strong>
+
       <label>ทะเบียนรถ</label>
-      <input type="text" id="carReg" required placeholder="กข 1234 กทม">
+      <input type="text" id="carReg" required placeholder="กข 1234">
 
-  <label>ยี่ห้อ / รุ่นรถ</label>
-  <input type="text" id="carBrand" required placeholder="Toyota Camry 2022">
-  
-  <button type="submit" id="btnCarSubmit" class="btn-primary">เพิ่มข้อมูลรถ</button>
-</form>
+      <label>จังหวัด</label>
+      <select id="carProvince" required>
+        <option value="">-- เลือกจังหวัด --</option>
+        <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+        <option value="กระบี่">กระบี่</option>
+        <option value="กาญจนบุรี">กาญจนบุรี</option>
+        <option value="กาฬสินธุ์">กาฬสินธุ์</option>
+        <option value="กำแพงเพชร">กำแพงเพชร</option>
+        <option value="ขอนแก่น">ขอนแก่น</option>
+        <option value="จันทบุรี">จันทบุรี</option>
+        <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
+        <option value="ชลบุรี">ชลบุรี</option>
+        <option value="ชัยนาท">ชัยนาท</option>
+        <option value="ชัยภูมิ">ชัยภูมิ</option>
+        <option value="ชุมพร">ชุมพร</option>
+        <option value="เชียงราย">เชียงราย</option>
+        <option value="เชียงใหม่">เชียงใหม่</option>
+        <option value="ตรัง">ตรัง</option>
+        <option value="ตราด">ตราด</option>
+        <option value="ตาก">ตาก</option>
+        <option value="นครนายก">นครนายก</option>
+        <option value="นครปฐม">นครปฐม</option>
+        <option value="นครพนม">นครพนม</option>
+        <option value="นครราชสีมา">นครราชสีมา</option>
+        <option value="นครศรีธรรมราช">นครศรีธรรมราช</option>
+        <option value="นครสวรรค์">นครสวรรค์</option>
+        <option value="นนทบุรี">นนทบุรี</option>
+        <option value="นราธิวาส">นราธิวาส</option>
+        <option value="น่าน">น่าน</option>
+        <option value="บึงกาฬ">บึงกาฬ</option>
+        <option value="บุรีรัมย์">บุรีรัมย์</option>
+        <option value="ปทุมธานี">ปทุมธานี</option>
+        <option value="ประจวบคีรีขันธ์">ประจวบคีรีขันธ์</option>
+        <option value="ปราจีนบุรี">ปราจีนบุรี</option>
+        <option value="ปัตตานี">ปัตตานี</option>
+        <option value="พระนครศรีอยุธยา">พระนครศรีอยุธยา</option>
+        <option value="พะเยา">พะเยา</option>
+        <option value="พังงา">พังงา</option>
+        <option value="พัทลุง">พัทลุง</option>
+        <option value="พิจิตร">พิจิตร</option>
+        <option value="พิษณุโลก">พิษณุโลก</option>
+        <option value="เพชรบุรี">เพชรบุรี</option>
+        <option value="เพชรบูรณ์">เพชรบูรณ์</option>
+        <option value="แพร่">แพร่</option>
+        <option value="ภูเก็ต">ภูเก็ต</option>
+        <option value="มหาสารคาม">มหาสารคาม</option>
+        <option value="มุกดาหาร">มุกดาหาร</option>
+        <option value="แม่ฮ่องสอน">แม่ฮ่องสอน</option>
+        <option value="ยโสธร">ยโสธร</option>
+        <option value="ยะลา">ยะลา</option>
+        <option value="ร้อยเอ็ด">ร้อยเอ็ด</option>
+        <option value="ระนอง">ระนอง</option>
+        <option value="ระยอง">ระยอง</option>
+        <option value="ราชบุรี">ราชบุรี</option>
+        <option value="ลพบุรี">ลพบุรี</option>
+        <option value="ลำปาง">ลำปาง</option>
+        <option value="ลำพูน">ลำพูน</option>
+        <option value="เลย">เลย</option>
+        <option value="ศรีสะเกษ">ศรีสะเกษ</option>
+        <option value="สกลนคร">สกลนคร</option>
+        <option value="สงขลา">สงขลา</option>
+        <option value="สตูล">สตูล</option>
+        <option value="สมุทรปราการ">สมุทรปราการ</option>
+        <option value="สมุทรสงคราม">สมุทรสงคราม</option>
+        <option value="สมุทรสาคร">สมุทรสาคร</option>
+        <option value="สระแก้ว">สระแก้ว</option>
+        <option value="สระบุรี">สระบุรี</option>
+        <option value="สิงห์บุรี">สิงห์บุรี</option>
+        <option value="สุโขทัย">สุโขทัย</option>
+        <option value="สุพรรณบุรี">สุพรรณบุรี</option>
+        <option value="สุราษฎร์ธานี">สุราษฎร์ธานี</option>
+        <option value="สุรินทร์">สุรินทร์</option>
+        <option value="หนองคาย">หนองคาย</option>
+        <option value="หนองบัวลำภู">หนองบัวลำภู</option>
+        <option value="อ่างทอง">อ่างทอง</option>
+        <option value="อำนาจเจริญ">อำนาจเจริญ</option>
+        <option value="อุดรธานี">อุดรธานี</option>
+        <option value="อุตรดิตถ์">อุตรดิตถ์</option>
+        <option value="อุทัยธานี">อุทัยธานี</option>
+        <option value="อุบลราชธานี">อุบลราชธานี</option>
+      </select>
 
-<div id="carList">กำลังโหลดข้อมูลรถ...</div>
+      <label>ยี่ห้อรถ</label>
+      <input type="text" id="carMake" required placeholder="เช่น Toyota, Honda">
+
+      <label>รุ่นรถ</label>
+      <input type="text" id="carModel" required placeholder="เช่น Camry, City">
+
+      <label>ปีรถ</label>
+      <input type="number" id="carYear" required min="1980" max="2030" placeholder="เช่น 2022">
+
+      <button type="submit" id="btnCarSubmit" class="btn-primary">เพิ่มข้อมูลรถ</button>
+    </form>
+
+    <div id="carList">กำลังโหลดข้อมูลรถ...</div>
   </div>
 
   <!-- Tab 3: เช็คเบี้ยประกัน -->
-
   <div id="tab-check-premium" class="tab-content">
     <h3 style="margin-top:0;">ขอเสนอราคาเบี้ยประกันภัย</h3>
     <form id="quoteForm">
@@ -86,24 +178,23 @@ button:disabled { background-color: #ccc; }
         <option value="">-- เลือกรถยนต์ --</option>
       </select>
 
-  <label>ประเภทประกันที่สนใจ</label>
-  <select id="coverageType" required>
-    <option value="ชั้น 1">ประกันภัยชั้น 1</option>
-    <option value="ชั้น 2+">ประกันภัยชั้น 2+</option>
-    <option value="ชั้น 3+">ประกันภัยชั้น 3+</option>
-    <option value="ชั้น 3">ประกันภัยชั้น 3</option>
-    <option value="พ.ร.บ.">พ.ร.บ.</option>
-  </select>
+      <label>ประเภทประกันที่สนใจ</label>
+      <select id="coverageType" required>
+        <option value="ป1">ป1</option>
+        <option value="ป2+">ป2+</option>
+        <option value="ป3+">ป3+</option>
+        <option value="ป3">ป3</option>
+        <option value="พ.ร.บ.">พ.ร.บ.</option>
+      </select>
 
-  <label>หมายเหตุ / ความต้องการเพิ่มเติม</label>
-  <textarea id="quoteNote" rows="3" placeholder="ระบุทุนประกัน หรือระบุบริษัทประกันที่ต้องการ..."></textarea>
+      <label>หมายเหตุ / ความต้องการเพิ่มเติม</label>
+      <textarea id="quoteNote" rows="3" placeholder="ระบุทุนประกัน หรือระบุบริษัทประกันที่ต้องการ..."></textarea>
 
-  <button type="submit" id="btnQuoteSubmit" class="btn-primary">ส่งขอใบเสนอราคา</button>
-</form>
+      <button type="submit" id="btnQuoteSubmit" class="btn-primary">ส่งขอใบเสนอราคา</button>
+    </form>
   </div>
 
   <!-- Tab 4: กรมธรรม์ของฉัน -->
-
   <div id="tab-my-policies" class="tab-content">
     <h3 style="margin-top:0;">กรมธรรม์ของฉัน</h3>
     <div id="policyList">กำลังโหลดข้อมูลกรมธรรม์...</div>
@@ -111,13 +202,11 @@ button:disabled { background-color: #ccc; }
 </div>
 
 <script>
-  const MY_LIFF_ID = "2011844549-QIzrl5qn"; 
+  const MY_LIFF_ID = "2011844549-QIzrl5qn";
   const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz_d5VvssBFwYBivSKTjvoh3t7sdM_J_9oXgsBHbGQVmhr-tPV6gKuCvF9Q7nOzpnMc/exec";
-
 
   let userLineProfile = null;
   let cachedCars = [];
-
 
   async function initLiff() {
     try {
@@ -127,125 +216,164 @@ button:disabled { background-color: #ccc; }
       } else {
         userLineProfile = await liff.getProfile();
         console.log("LINE Profile Loaded:", userLineProfile);
+        loadCustomerProfile();
       }
     } catch (err) {
       console.error("LIFF Init Error:", err);
+      document.getElementById('customerProfileBox').className = "customer-status-box unregistered";
+      document.getElementById('customerProfileBox').innerText = "ยังไม่ได้ลงทะเบียน";
     }
   }
-
 
   window.onload = function() {
     initLiff();
   };
-
 
   // ฟังก์ชันสลับแท็บ
   function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-
     const btnIndex = { 'register': 0, 'my-cars': 1, 'check-premium': 2, 'my-policies': 3 }[tabName];
     document.querySelectorAll('.tab-btn')[btnIndex].classList.add('active');
     document.getElementById('tab-' + tabName).classList.add('active');
 
-
+    if (tabName === 'register') loadCustomerProfile();
     if (tabName === 'my-cars') loadMyCars();
     if (tabName === 'check-premium') loadCarsForSelect();
     if (tabName === 'my-policies') loadMyPolicies();
   }
 
+  // โหลดข้อมูลลูกค้าเพื่อแสดงใต้ปุ่มบันทึกข้อมูล
+  async function loadCustomerProfile() {
+    const box = document.getElementById('customerProfileBox');
+    if (!await checkProfile()) return;
+
+    box.className = "customer-status-box unregistered";
+    box.innerText = "กำลังตรวจสอบข้อมูลลูกค้า...";
+
+    try {
+      const res = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_customer_profile", lineUserId: userLineProfile.userId })
+      });
+      const data = await res.json();
+
+      if (data.status === "success" && data.registered && data.customer) {
+        box.className = "customer-status-box registered";
+        box.innerHTML = `
+          <div style="font-weight:bold; margin-bottom:4px;">✅ ลงทะเบียนแล้ว</div>
+          <div><strong>รหัสลูกค้า:</strong> ${data.customer.customerId}</div>
+          <div><strong>ชื่อ-นามสกุล:</strong> ${data.customer.fullName}</div>
+          <div><strong>เบอร์โทรศัพท์:</strong> ${data.customer.phone}</div>
+        `;
+      } else {
+        box.className = "customer-status-box unregistered";
+        box.innerText = "ยังไม่ได้ลงทะเบียน";
+      }
+    } catch (err) {
+      box.className = "customer-status-box unregistered";
+      box.innerText = "ยังไม่ได้ลงทะเบียน";
+    }
+  }
 
   // ลงทะเบียน
   document.getElementById('regForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!await checkProfile()) return;
 
-
     const btn = document.getElementById('btnRegSubmit');
     btn.disabled = true;
     btn.innerText = "กำลังบันทึก...";
 
-
     const payload = {
       action: "register_customer",
-      fullName: document.getElementById('fullName').value,
-      phone: document.getElementById('phone').value,
+      fullName: document.getElementById('fullName').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
       lineUserId: userLineProfile.userId
     };
 
-
-    await sendData(payload, "ลงทะเบียนสำเร็จเรียบร้อยครับ!");
+    const ok = await sendData(payload, "บันทึกข้อมูลลูกค้าสำเร็จเรียบร้อยครับ!");
     btn.disabled = false;
     btn.innerText = "บันทึกข้อมูล";
+    if (ok) {
+      loadCustomerProfile();
+    }
   });
-
 
   // เพิ่มข้อมูลรถ
   document.getElementById('carForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!await checkProfile()) return;
 
-
     const btn = document.getElementById('btnCarSubmit');
     btn.disabled = true;
 
+    const carReg = document.getElementById('carReg').value.trim();
+    const carProvince = document.getElementById('carProvince').value;
+    const carMake = document.getElementById('carMake').value.trim();
+    const carModel = document.getElementById('carModel').value.trim();
+    const carYear = document.getElementById('carYear').value.trim();
+    const carBrandCombined = `${carMake} ${carModel} ${carYear}`.trim();
 
     const payload = {
       action: "add_car",
-      carReg: document.getElementById('carReg').value,
-      carBrand: document.getElementById('carBrand').value,
+      carReg: carReg,
+      carProvince: carProvince,
+      carMake: carMake,
+      carModel: carModel,
+      carYear: carYear,
+      carBrand: carBrandCombined,
       lineUserId: userLineProfile.userId
     };
 
-
-    await sendData(payload, "เพิ่มข้อมูลรถสำเร็จเรียบร้อยครับ!");
+    const ok = await sendData(payload, "เพิ่มข้อมูลรถสำเร็จเรียบร้อยครับ!");
     btn.disabled = false;
-    document.getElementById('carForm').reset();
-    loadMyCars();
+    if (ok) {
+      document.getElementById('carForm').reset();
+      loadMyCars();
+    }
   });
-
 
   // ส่งขอใบเสนอราคา
   document.getElementById('quoteForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!await checkProfile()) return;
 
-
     const selectedIndex = document.getElementById('quoteCarSelect').selectedIndex;
     const selectedCar = cachedCars[selectedIndex - 1];
-
 
     if (!selectedCar) {
       alert("กรุณาเลือกรถยนต์ก่อนส่งคำขอ");
       return;
     }
 
-
     const btn = document.getElementById('btnQuoteSubmit');
     btn.disabled = true;
-
 
     const payload = {
       action: "request_quote",
       carReg: selectedCar.carReg,
+      carProvince: selectedCar.carProvince || "",
+      carBrand: selectedCar.carBrand || "",
       coverageType: document.getElementById('coverageType').value,
-      note: document.getElementById('quoteNote').value,
+      note: document.getElementById('quoteNote').value.trim(),
       lineUserId: userLineProfile.userId
     };
 
-
-    await sendData(payload, "ส่งคำขอเสนอราคาเรียบร้อย! เจ้าหน้าที่จะติดต่อกลับครับ");
+    const ok = await sendData(payload, "ส่งคำขอเสนอราคาเรียบร้อย! เจ้าหน้าที่จะติดต่อกลับครับ");
     btn.disabled = false;
+    if (ok) {
+      document.getElementById('quoteNote').value = "";
+    }
   });
-
 
   // ดึงรายการรถ
   async function loadMyCars() {
     const container = document.getElementById('carList');
     if (!await checkProfile()) return;
     container.innerHTML = "กำลังโหลดข้อมูล...";
-
 
     try {
       const res = await fetch(GAS_WEB_APP_URL, {
@@ -256,12 +384,17 @@ button:disabled { background-color: #ccc; }
       const data = await res.json();
       if (data.status === "success" && data.cars.length > 0) {
         cachedCars = data.cars;
-        container.innerHTML = data.cars.map(c => `
-          <div class="card">
-            <h4>${c.carBrand}</h4>
-            <p><strong>ทะเบียน:</strong> ${c.carReg}</p>
-          </div>
-        `).join('');
+        container.innerHTML = data.cars.map(c => {
+          const titleText = (c.carMake || c.carModel || c.carYear)
+            ? `${c.carMake || ''} ${c.carModel || ''} ${c.carYear || ''}`.trim()
+            : (c.carBrand || 'รถยนต์');
+          return `
+            <div class="card">
+              <h4>${titleText}</h4>
+              <p><strong>ทะเบียน:</strong> ${c.carReg} ${c.carProvince ? `(${c.carProvince})` : ''}</p>
+            </div>
+          `;
+        }).join('');
       } else if (data.status === "error") {
         container.innerHTML = `<p style='text-align:center; color:#e53935;'>${data.message}</p>`;
       } else {
@@ -272,12 +405,10 @@ button:disabled { background-color: #ccc; }
     }
   }
 
-
   // โหลดรายการรถใส่ Dropdown
   async function loadCarsForSelect() {
     const select = document.getElementById('quoteCarSelect');
     if (!await checkProfile()) return;
-
 
     try {
       const res = await fetch(GAS_WEB_APP_URL, {
@@ -288,21 +419,24 @@ button:disabled { background-color: #ccc; }
       const data = await res.json();
       if (data.status === "success" && data.cars.length > 0) {
         cachedCars = data.cars;
-        select.innerHTML = '<option value="">-- เลือกรถยนต์ --</option>' + 
-          data.cars.map(c => `<option value="${c.carReg}">${c.carBrand} (${c.carReg})</option>`).join('');
+        select.innerHTML = '<option value="">-- เลือกรถยนต์ --</option>' +
+          data.cars.map(c => {
+            const labelText = (c.carMake || c.carModel || c.carYear)
+              ? `${c.carMake || ''} ${c.carModel || ''} ${c.carYear || ''}`.trim()
+              : (c.carBrand || 'รถยนต์');
+            return `<option value="${c.carReg}">${labelText} (${c.carReg}${c.carProvince ? ' ' + c.carProvince : ''})</option>`;
+          }).join('');
       } else {
         select.innerHTML = '<option value="">-- โปรดเพิ่มข้อมูลรถในแท็บ "รถของฉัน" ก่อน --</option>';
       }
     } catch (err) { console.error(err); }
   }
 
-
   // ดึงรายการกรมธรรม์
   async function loadMyPolicies() {
     const container = document.getElementById('policyList');
     if (!await checkProfile()) return;
     container.innerHTML = "กำลังโหลดข้อมูล...";
-
 
     try {
       const res = await fetch(GAS_WEB_APP_URL, {
@@ -311,7 +445,6 @@ button:disabled { background-color: #ccc; }
         body: JSON.stringify({ action: "get_my_policies", lineUserId: userLineProfile.userId })
       });
       const data = await res.json();
-
 
       if (data.status === "success" && data.policies.length > 0) {
         container.innerHTML = data.policies.map(p => `
@@ -336,7 +469,6 @@ button:disabled { background-color: #ccc; }
     }
   }
 
-
   // ดักจับโปรไฟล์ LINE
   async function checkProfile() {
     if (!userLineProfile) {
@@ -354,7 +486,6 @@ button:disabled { background-color: #ccc; }
     return true;
   }
 
-
   // ปรับปรุงการส่งและรับข้อมูล ดักจับ Error Message จริง
   async function sendData(payload, successMsg) {
     try {
@@ -364,24 +495,25 @@ button:disabled { background-color: #ccc; }
         body: JSON.stringify(payload)
       });
 
-
       const responseText = await res.text();
       let data;
       try {
         data = JSON.parse(responseText);
       } catch (e) {
         alert("ตอบกลับจากเซิร์ฟเวอร์ผิดพลาด: " + responseText);
-        return;
+        return false;
       }
-
 
       if (data.status === "success") {
         alert(successMsg);
+        return true;
       } else {
         alert("ข้อผิดพลาดจากระบบ: " + data.message);
+        return false;
       }
     } catch (err) {
       alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้: " + err.toString());
+      return false;
     }
   }
 </script>
