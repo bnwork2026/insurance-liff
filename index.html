@@ -33,6 +33,9 @@
     .customer-status-box { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 13px; }
     .customer-status-box.registered { background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
     .customer-status-box.unregistered { background: #fff3e0; border: 1px solid #ffcc80; color: #e65100; text-align: center; font-weight: bold; }
+
+    .section-divider { margin-top: 20px; padding-top: 14px; border-top: 1px solid #eee; }
+    .section-title { margin: 0 0 10px 0; font-size: 15px; color: #333; }
   </style>
 </head>
 <body>
@@ -68,6 +71,12 @@
     <h3 style="margin-top:0;">ข้อมูลรถยนต์ของฉัน</h3>
     <form id="carForm" style="margin-bottom: 20px; background: #fff; padding: 10px; border: 1px solid #eee; border-radius: 8px;">
       <strong style="font-size:14px;">+ เพิ่มข้อมูลรถใหม่</strong>
+
+      <label>ประเภทรถ</label>
+      <select id="carType" required>
+        <option value="รถยนต์">รถยนต์</option>
+        <option value="จักรยานยนต์">จักรยานยนต์</option>
+      </select>
 
       <label>ทะเบียนรถ</label>
       <input type="text" id="carReg" required placeholder="กข 1234">
@@ -192,6 +201,12 @@
 
       <button type="submit" id="btnQuoteSubmit" class="btn-primary">ส่งขอใบเสนอราคา</button>
     </form>
+
+    <!-- แสดงรายการคำขอใบเสนอราคาที่ส่งแล้วใต้ปุ่มส่งขอใบเสนอราคา -->
+    <div class="section-divider">
+      <h4 class="section-title">รายการคำขอใบเสนอราคาที่ส่งแล้ว</h4>
+      <div id="quoteList">กำลังโหลดรายการคำขอ...</div>
+    </div>
   </div>
 
   <!-- Tab 4: กรมธรรม์ของฉัน -->
@@ -240,7 +255,10 @@
 
     if (tabName === 'register') loadCustomerProfile();
     if (tabName === 'my-cars') loadMyCars();
-    if (tabName === 'check-premium') loadCarsForSelect();
+    if (tabName === 'check-premium') {
+      loadCarsForSelect();
+      loadMyQuotations();
+    }
     if (tabName === 'my-policies') loadMyPolicies();
   }
 
@@ -310,21 +328,21 @@
     const btn = document.getElementById('btnCarSubmit');
     btn.disabled = true;
 
+    const carType = document.getElementById('carType').value;
     const carReg = document.getElementById('carReg').value.trim();
     const carProvince = document.getElementById('carProvince').value;
     const carMake = document.getElementById('carMake').value.trim();
     const carModel = document.getElementById('carModel').value.trim();
     const carYear = document.getElementById('carYear').value.trim();
-    const carBrandCombined = `${carMake} ${carModel} ${carYear}`.trim();
 
     const payload = {
       action: "add_car",
+      carType: carType,
       carReg: carReg,
       carProvince: carProvince,
       carMake: carMake,
       carModel: carModel,
       carYear: carYear,
-      carBrand: carBrandCombined,
       lineUserId: userLineProfile.userId
     };
 
@@ -356,7 +374,6 @@
       action: "request_quote",
       carReg: selectedCar.carReg,
       carProvince: selectedCar.carProvince || "",
-      carBrand: selectedCar.carBrand || "",
       coverageType: document.getElementById('coverageType').value,
       note: document.getElementById('quoteNote').value.trim(),
       lineUserId: userLineProfile.userId
@@ -366,8 +383,41 @@
     btn.disabled = false;
     if (ok) {
       document.getElementById('quoteNote').value = "";
+      loadMyQuotations();
     }
   });
+
+  // ดึงรายการคำขอใบเสนอราคาที่ส่งแล้ว
+  async function loadMyQuotations() {
+    const container = document.getElementById('quoteList');
+    if (!await checkProfile()) return;
+    container.innerHTML = "กำลังโหลดรายการคำขอ...";
+
+    try {
+      const res = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "get_my_quotations", lineUserId: userLineProfile.userId })
+      });
+      const data = await res.json();
+
+      if (data.status === "success" && data.quotations && data.quotations.length > 0) {
+        container.innerHTML = data.quotations.map(q => `
+          <div class="card">
+            <h4>${q.quotationNo} — ${q.coverageType}</h4>
+            <p><strong>ทะเบียนรถ:</strong> ${q.carReg} ${q.carProvince ? `(${q.carProvince})` : ''}</p>
+            ${q.note ? `<p><strong>หมายเหตุ:</strong> ${q.note}</p>` : ''}
+            <p><strong>วันที่ส่ง:</strong> ${q.createdAt}</p>
+            <span class="badge ${q.status === 'Requested' ? 'pending' : ''}">${q.status}</span>
+          </div>
+        `).join('');
+      } else {
+        container.innerHTML = "<p style='text-align:center; color:#888;'>ยังไม่มีรายการคำขอใบเสนอราคา</p>";
+      }
+    } catch (err) {
+      container.innerHTML = "<p style='text-align:center; color:#e53935;'>ไม่สามารถโหลดรายการคำขอได้</p>";
+    }
+  }
 
   // ดึงรายการรถ
   async function loadMyCars() {
@@ -385,9 +435,7 @@
       if (data.status === "success" && data.cars.length > 0) {
         cachedCars = data.cars;
         container.innerHTML = data.cars.map(c => {
-          const titleText = (c.carMake || c.carModel || c.carYear)
-            ? `${c.carMake || ''} ${c.carModel || ''} ${c.carYear || ''}`.trim()
-            : (c.carBrand || 'รถยนต์');
+          const titleText = c.carDisplayName || `${c.carBrand || ''} ${c.carModel || ''} ${c.carYear || ''}`.trim() || 'รถยนต์';
           return `
             <div class="card">
               <h4>${titleText}</h4>
@@ -421,9 +469,7 @@
         cachedCars = data.cars;
         select.innerHTML = '<option value="">-- เลือกรถยนต์ --</option>' +
           data.cars.map(c => {
-            const labelText = (c.carMake || c.carModel || c.carYear)
-              ? `${c.carMake || ''} ${c.carModel || ''} ${c.carYear || ''}`.trim()
-              : (c.carBrand || 'รถยนต์');
+            const labelText = c.carDisplayName || `${c.carBrand || ''} ${c.carModel || ''} ${c.carYear || ''}`.trim() || 'รถยนต์';
             return `<option value="${c.carReg}">${labelText} (${c.carReg}${c.carProvince ? ' ' + c.carProvince : ''})</option>`;
           }).join('');
       } else {
