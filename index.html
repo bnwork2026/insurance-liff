@@ -495,7 +495,7 @@
       if (data.status === "success" && data.policies.length > 0) {
         container.innerHTML = data.policies.map(p => `
           <div class="card">
-            <h4>${p.carBrand || 'รถยนต์'} (${p.carReg})</h4>
+            <h4>${p.carBrand || 'รถยนต์'} (${p.carReg}${p.carProvince ? ' ' + p.carProvince : ''})</h4>
             <p><strong>กรมธรรม์เลขที่:</strong> ${p.policyNo}</p>
             <p><strong>บริษัท:</strong> ${p.insuranceComp}</p>
             <p><strong>ประเภท:</strong> ${p.coverageType}</p>
@@ -514,7 +514,7 @@
       container.innerHTML = "เกิดข้อผิดพลาดในการดึงข้อมูล";
     }
   }
-
+  
   // ดักจับโปรไฟล์ LINE
   async function checkProfile() {
     if (!userLineProfile) {
