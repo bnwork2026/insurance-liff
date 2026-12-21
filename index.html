@@ -29,6 +29,8 @@
     .card p { margin: 2px 0; font-size: 13px; color: #666; }
     .badge { display: inline-block; padding: 2px 6px; border-radius: 10px; font-size: 10px; font-weight: bold; color: white; background-color: #06C755; }
     .badge.pending { background-color: #ff9800; }
+    .badge.expired { background-color: #e53935; }
+    .badge.cancelled { background-color: #757575; }
 
     .customer-status-box { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 13px; }
     .customer-status-box.registered { background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
@@ -492,19 +494,34 @@
       });
       const data = await res.json();
 
-      if (data.status === "success" && data.policies.length > 0) {
-        container.innerHTML = data.policies.map(p => `
-          <div class="card">
-            <h4>${p.carBrand || 'รถยนต์'} (${p.carReg}${p.carProvince ? ' ' + p.carProvince : ''})</h4>
-            <p><strong>กรมธรรม์เลขที่:</strong> ${p.policyNo}</p>
-            <p><strong>บริษัท:</strong> ${p.insuranceComp}</p>
-            <p><strong>ประเภท:</strong> ${p.coverageType}</p>
-            <p><strong>หมดอายุ:</strong> ${p.expiryDate}</p>
-            <span class="badge ${p.status === 'Pending_Renewal' ? 'pending' : ''}">
-              ${p.status === 'Pending_Renewal' ? 'รอต่ออายุ' : 'คุ้มครองอยู่'}
-            </span>
-          </div>
-        `).join('');
+  if (data.status === "success" && data.policies.length > 0) {
+        container.innerHTML = data.policies.map(p => {
+          let badgeClass = "";
+          let badgeText = "คุ้มครองอยู่";
+
+          if (p.status === "Pending_Renewal") {
+            badgeClass = "pending";
+            badgeText = "รอต่ออายุ";
+          } else if (p.status === "Expired") {
+            badgeClass = "expired";
+            badgeText = "หมดอายุแล้ว";
+          } else if (p.status === "Cancelled") {
+            badgeClass = "cancelled";
+            badgeText = "ยกเลิก";
+          }
+
+          return `
+            <div class="card">
+              <h4>${p.carBrand || 'รถยนต์'} (${p.carReg}${p.carProvince ? ' ' + p.carProvince : ''})</h4>
+              <p><strong>กรมธรรม์เลขที่:</strong> ${p.policyNo}</p>
+              <p><strong>บริษัท:</strong> ${p.insuranceComp}</p>
+              <p><strong>ประเภท:</strong> ${p.coverageType}</p>
+              <p><strong>หมดอายุ:</strong> ${p.expiryDate}</p>
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+          `;
+        }).join('');
+      }
       } else if (data.status === "error") {
         container.innerHTML = `<p style='text-align:center; color:#e53935;'>${data.message}</p>`;
       } else {
