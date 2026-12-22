@@ -521,8 +521,7 @@
             </div>
           `;
         }).join('');
-      }
-      } else if (data.status === "error") {
+    } else if (data.status === "error") {
         container.innerHTML = `<p style='text-align:center; color:#e53935;'>${data.message}</p>`;
       } else {
         container.innerHTML = "<p style='text-align:center; color:#888;'>ไม่พบข้อมูลกรมธรรม์ของคุณ</p>";
